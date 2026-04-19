@@ -347,7 +347,7 @@ public class RelevancyAnalysisManager {
 	//For the time being, this method will encode for some types (notably arrays) the types they require, and that were
 	//incorrectly considered irrelevant at this point. This should be generalized.
 	private void relevancyAnalysisAddRequiredTypes(Scene scene2, JDynAlloyModule module) {
-		if (module.getModuleId().equals("java_lang_CharArray")){
+		if (module.getModuleId().equals("java_lang_CharArray") || module.getModuleId().equals("java_lang_String")){
 			JDynAlloyModule theCharMod = null;
 			for (JDynAlloyModule mod : this.modules){
 				if (mod.getModuleId().equals("JavaPrimitiveCharValue")){

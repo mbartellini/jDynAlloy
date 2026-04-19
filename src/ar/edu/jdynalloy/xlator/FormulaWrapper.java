@@ -314,6 +314,9 @@ final class FormulaWrapper {
 				case ALLOY_OBJECT_ARRAY_CONTAINS:
 					t.put(v, FormulaWrapper.UNIV_TO_SEQ_UNIV);
 					break;
+				case STRING_CONTENTS:
+					t.put(v, FormulaWrapper.UNIV_TO_UNIV_TO_UNIV);
+					break;
 				}
 			} else {
 				if (jType != null) {
@@ -410,6 +413,9 @@ final class FormulaWrapper {
 					break;
 				case ALLOY_OBJECT_ARRAY_CONTAINS:
 					t.put(v, FormulaWrapper.UNIV_TO_SEQ_UNIV);
+					break;
+				case STRING_CONTENTS:
+					t.put(v, FormulaWrapper.UNIV_TO_UNIV_TO_UNIV);
 					break;
 				}
 			} else {

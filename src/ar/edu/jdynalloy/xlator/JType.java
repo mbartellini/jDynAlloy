@@ -53,8 +53,9 @@ public final class JType {
 	private JType ternary_type = null;
 
 	public enum SpecialType {
-		ALLOCATED_OBJECT, SYSTEM_ARRAY, SET_CONTAINS, MAP_ENTRIES, ALLOY_LIST_CONTAINS, JML_OBJECTSET_CONTAINS, JML_OBJECTSEQUENCE_CONTAINS, 
-		ITERATOR_CONTAINS, UNIV_TO_UNIV, OBJECT_ARRAY_CONTAINS, INT_ARRAY_CONTAINS, LONG_ARRAY_CONTAINS, ALLOY_OBJECT_ARRAY_CONTAINS, ALLOY_INT_ARRAY_CONTAINS, CHAR_ARRAY_CONTAINS
+		ALLOCATED_OBJECT, SYSTEM_ARRAY, SET_CONTAINS, MAP_ENTRIES, ALLOY_LIST_CONTAINS, JML_OBJECTSET_CONTAINS, JML_OBJECTSEQUENCE_CONTAINS,
+		ITERATOR_CONTAINS, UNIV_TO_UNIV, OBJECT_ARRAY_CONTAINS, INT_ARRAY_CONTAINS, LONG_ARRAY_CONTAINS, ALLOY_OBJECT_ARRAY_CONTAINS,
+		ALLOY_INT_ARRAY_CONTAINS, CHAR_ARRAY_CONTAINS, STRING_CONTENTS
 	};
 
 
@@ -105,6 +106,12 @@ public final class JType {
 	
 	public static final JType CHAR_ARRAY_CONTAINS_TYPE = new JType(
 			SpecialType.CHAR_ARRAY_CONTAINS, "java_lang_CharArray");
+
+	public static final JType STRING_CONTENTS_TYPE = new JType(
+			Collections.singletonList("java_lang_String"),
+			Collections.singletonList("JavaPrimitiveCharValue"),
+			false, false, false, false,
+			SpecialType.STRING_CONTENTS);
 
 	public static JType parse(String source) {
 //		if (source.contains("Classfields")){
@@ -159,6 +166,9 @@ public final class JType {
 			return JType.INT_ARRAY_CONTAINS_TYPE;
 		else if (str.equals("java_lang_CharArray->JavaPrimitiveIntegerValue set->lone JavaPrimitiveCharValue"))
 			return JType.CHAR_ARRAY_CONTAINS_TYPE;
+		else if (str.equals("java_lang_String->JavaPrimitiveIntegerValue set ->one JavaPrimitiveCharValue")
+				|| str.equals("java_lang_String->Int set ->one JavaPrimitiveCharValue"))
+			return JType.STRING_CONTENTS_TYPE;
 		else if (str.equals("java_lang_LongArray->JavaPrimitiveIntegerValue set->lone JavaPrimitiveLongValue"))
 			return JType.LONG_ARRAY_CONTAINS_TYPE;
 		else if (str.equals("java_lang_IntArray->Int set->lone Int"))
@@ -512,6 +522,11 @@ public final class JType {
 				used_types.add("JavaPrimitiveIntegerValue");
 				used_types.add("JavaPrimitiveCharValue");
 				break;
+			case STRING_CONTENTS:
+				used_types.add(javaLangPackage() + "String");
+				used_types.add("JavaPrimitiveIntegerValue");
+				used_types.add("JavaPrimitiveCharValue");
+				break;
 			case LONG_ARRAY_CONTAINS:
 				used_types.add(javaLangPackage() + "LongArray");
 				used_types.add("JavaPrimitiveIntegerValue");
@@ -573,6 +588,9 @@ public final class JType {
 				break;
 			case CHAR_ARRAY_CONTAINS:
 				s = "" + javaLangPackage() + "CharArray";
+				break;
+			case STRING_CONTENTS:
+				s = "" + javaLangPackage() + "String";
 				break;
 			case LONG_ARRAY_CONTAINS:
 				s = "" + javaLangPackage() + "LongArray";
@@ -677,6 +695,9 @@ public final class JType {
 				break;
 			case CHAR_ARRAY_CONTAINS:
 				sb.append(javaLangPackage() + "CharArray -> (JavaPrimitiveIntegerValue set -> lone JavaPrimitiveCharValue)");
+				break;
+			case STRING_CONTENTS:
+				sb.append(javaLangPackage() + "String -> (JavaPrimitiveIntegerValue set -> one JavaPrimitiveCharValue)");
 				break;
 			case LONG_ARRAY_CONTAINS:
 				sb.append(javaLangPackage() + "LongArray -> (JavaPrimitiveIntegerValue set -> lone JavaPrimitiveLongValue)");
